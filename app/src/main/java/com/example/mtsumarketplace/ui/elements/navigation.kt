@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.mtsumarketplace.ui.navigationbar
+package com.example.mtsumarketplace.ui.elements
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -115,7 +115,7 @@ fun AppNavHost(
 @Preview()
 // [START android_compose_components_navigationbarexample]
 @Composable
-fun NavigationBarExample(modifier: Modifier = Modifier) {
+fun NavigationBar(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val startDestination = Destination.SONGS
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -151,7 +151,7 @@ fun NavigationBarExample(modifier: Modifier = Modifier) {
 @Preview()
 // [START android_compose_components_navigationrailexample]
 @Composable
-fun NavigationRailExample(modifier: Modifier = Modifier) {
+fun NavigationRail(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val startDestination = Destination.SONGS
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -184,7 +184,7 @@ fun NavigationRailExample(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 // [START android_compose_components_navigationtabexample]
 @Composable
-fun NavigationTabExample(modifier: Modifier = Modifier) {
+fun NavigationTab(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val startDestination = Destination.SONGS
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
