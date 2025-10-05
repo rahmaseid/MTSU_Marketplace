@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
+    kotlin("plugin.serialization") version "2.2.20"
 }
 
 android {
@@ -10,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.mtsumarketplace"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -41,6 +42,8 @@ android {
 }
 
 dependencies {
+
+
 
     val nav_version = "2.9.4"
     implementation("androidx.navigation:navigation-compose:$nav_version")
@@ -80,5 +83,11 @@ dependencies {
     implementation(libs.androidx.material.icons.core)
     // Optional - Add full set of material icons
     implementation(libs.androidx.material.icons.extended)
+
+
+
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.2.4"))
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.ktor:ktor-client-android:3.3.0")
 
 }

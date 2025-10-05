@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Boy
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlaylistAddCircle
+import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -70,6 +71,7 @@ enum class Destination(
     val contentDescription: String
 ) {
     PROFILE("Profile", "Profile", Icons.Default.Boy, "Profile"),
+    LISTING("Listings", "Listings", Icons.Default.ShoppingBag, "Listings")
 
 }
 
@@ -86,8 +88,8 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
+                    Destination.LISTING -> ListingPage()
                     Destination.PROFILE -> ProfilePage()
-
                 }
             }
         }
