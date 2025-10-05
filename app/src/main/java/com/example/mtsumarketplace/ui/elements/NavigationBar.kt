@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Boy
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlaylistAddCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -59,25 +60,8 @@ fun SongsScreen(modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-fun AlbumScreen(modifier: Modifier = Modifier) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Album Screen")
-    }
-}
 
-@Composable
-fun PlaylistScreen(modifier: Modifier = Modifier) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Playlist Screen")
-    }
-}
+
 
 enum class Destination(
     val route: String,
@@ -85,9 +69,8 @@ enum class Destination(
     val icon: ImageVector,
     val contentDescription: String
 ) {
-    SONGS("songs", "Songs", Icons.Default.MusicNote, "Songs"),
-    ALBUM("album", "Album", Icons.Default.Album, "Album"),
-    PLAYLISTS("playlist", "Playlist", Icons.Default.PlaylistAddCircle, "Playlist")
+    PROFILE("Profile", "Profile", Icons.Default.Boy, "Profile"),
+
 }
 
 @Composable
@@ -103,9 +86,8 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.SONGS -> SongsScreen()
-                    Destination.ALBUM -> AlbumScreen()
-                    Destination.PLAYLISTS -> PlaylistScreen()
+                    Destination.PROFILE -> ProfilePage()
+
                 }
             }
         }
@@ -117,7 +99,7 @@ fun AppNavHost(
 @Composable
 fun NavigationBar(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    val startDestination = Destination.SONGS
+    val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
     Scaffold(
@@ -153,7 +135,7 @@ fun NavigationBar(modifier: Modifier = Modifier) {
 @Composable
 fun NavigationRail(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    val startDestination = Destination.SONGS
+    val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
     Scaffold(modifier = modifier) { contentPadding ->
@@ -186,7 +168,7 @@ fun NavigationRail(modifier: Modifier = Modifier) {
 @Composable
 fun NavigationTab(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    val startDestination = Destination.SONGS
+    val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
     Scaffold(modifier = modifier) { contentPadding ->
