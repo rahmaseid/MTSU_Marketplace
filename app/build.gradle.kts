@@ -17,6 +17,17 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField(
+            "String",
+            "SUPABASE_URL",
+            "\"https://hjtgpmbpjqysqlqoemir.supabase.co\""
+        )
+        buildConfigField(
+            "String",
+            "SUPABASE_ANON_KEY",
+            "\"sb_publishable_YcG-Yc2upBa5spydMB61Sw_Oi1OLVJU\""
+        )
     }
 
     buildTypes {
@@ -29,11 +40,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
     buildFeatures {
         viewBinding = true
@@ -45,6 +56,7 @@ dependencies {
 
 
 
+    implementation(libs.androidx.activity)
     val nav_version = "2.9.4"
     implementation("androidx.navigation:navigation-compose:$nav_version")
 

@@ -1,15 +1,12 @@
-package com.example.mtsumarketplace
+package com.example.mtsumarketplace.activities
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import com.example.mtsumarketplace.ui.elements.NavigationBar
-import io.github.jan.supabase.createSupabaseClient
-import io.github.jan.supabase.postgrest.Postgrest
 
-
-class MainActivity : ComponentActivity() {
+class LoginSignUpActivity : ComponentActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
