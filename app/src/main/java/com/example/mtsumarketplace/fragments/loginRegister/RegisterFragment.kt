@@ -7,6 +7,8 @@ import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.fragment.app.Fragment
 import com.example.mtsumarketplace.R
+import android.content.Intent
+import com.example.mtsumarketplace.activities.HomeActivity
 import com.google.android.material.button.MaterialButton
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
@@ -28,13 +30,24 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
         registerButton.setOnClickListener {
             val email = inputEmail.text.toString()
+
             if (!isMtsuEmail(email)) {
                 Toast.makeText(requireContext(), "Please enter your valid MTSU email.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Call Supabase signup logic here
+            // TODO: Supabase signup logic here
             // supabase.auth.signUp(email, password) or sendOtpTo(email)
+
+            // Launch Compose UI
+            val intent = Intent(requireContext(), HomeActivity::class.java)
+            startActivity(intent)
+        }
+
+
+
+
+
+
         }
     }
-}
