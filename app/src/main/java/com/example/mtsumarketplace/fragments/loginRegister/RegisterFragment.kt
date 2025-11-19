@@ -64,6 +64,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                     // TODO: call Supabase here (e.g. via SupabaseApi.insertStudentProfile(...))
                     // For now, just show a success:
                     Toast.makeText(requireContext(), "Registering...", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(requireContext(), HomeActivity::class.java)
+                    startActivity(intent)
                 } catch (e: Exception) {
                     Toast.makeText(
                         requireContext(),
