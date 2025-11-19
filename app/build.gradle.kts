@@ -28,6 +28,7 @@ android {
             "SUPABASE_ANON_KEY",
             "\"sb_publishable_YcG-Yc2upBa5spydMB61Sw_Oi1OLVJU\""
         )
+
     }
 
     buildTypes {
@@ -47,6 +48,7 @@ android {
         jvmTarget = "17"
     }
     buildFeatures {
+        buildConfig = true
         viewBinding = true
         compose = true
     }
@@ -57,6 +59,7 @@ dependencies {
 
 
     implementation(libs.androidx.activity)
+    implementation(libs.androidx.fragment)
     val nav_version = "2.9.4"
     implementation("androidx.navigation:navigation-compose:$nav_version")
 

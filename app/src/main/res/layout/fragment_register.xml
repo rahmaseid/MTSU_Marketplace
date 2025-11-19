@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/spacy_image"
+        android:scaleType="centerCrop" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineLeftRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.10"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineRightRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.90"
+            />
+
+        <TextView
+            android:id="@+id/AppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/h3"
+            android:layout_marginTop="50dp"
+            android:drawablePadding="6dp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:text="parent"
+            android:textAlignment="center"
+            android:gravity="center"
+            />
+
+            <TextView
+                android:id="@+id/tRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/h4"
+                android:layout_marginTop="15dp"
+                android:text="Let's Register"
+                android:textAlignment="center"
+                android:gravity="center"
+                android:textSize="35sp"
+                app:layout_constraintTop_toBottomOf="@id/AppName"
+                app:layout_constraintStart_toStartOf="@id/AppName"
+                app:layout_constraintEnd_toEndOf="@id/AppName"
+                />
+
+            <TextView
+                android:id="@+id/HaveAccount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/h2"
+                app:layout_constraintStart_toStartOf="@id/tRegister"
+                app:layout_constraintTop_toBottomOf="@id/tRegister"
+                app:layout_constraintEnd_toEndOf="@id/tRegister"
+                android:textAlignment="center"
+                android:gravity="center"
+                android:text="Do you have an account? Log In"  />
+        
+            <EditText
+                android:id="@+id/RegisterFirstName"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/editTextHeight"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                app:layout_constraintTop_toBottomOf="@id/HaveAccount"
+                style="@style/editText"
+                android:hint="First Name"
+                android:layout_marginTop="50dp" />
+
+            <EditText
+                android:id="@+id/RegisterLastName"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/editTextHeight"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                app:layout_constraintTop_toBottomOf="@id/RegisterFirstName"
+                style="@style/editText"
+                android:hint="Last Name"
+                android:layout_marginTop="15dp" />
+
+            <EditText
+                android:id="@+id/RegisterEmail"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/editTextHeight"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                app:layout_constraintTop_toBottomOf="@id/RegisterLastName"
+                style="@style/editText"
+                android:hint="Email"
+                android:layout_marginTop="15dp" />
+
+            <EditText
+                android:id="@+id/RegisterPassword"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/editTextHeight"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                app:layout_constraintTop_toBottomOf="@id/RegisterEmail"
+                style="@style/editText"
+                android:hint="Password"
+                android:layout_marginTop="15dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonLogin"
+                android:layout_width="@dimen/mediumButtonWidth"
+                android:layout_height="@dimen/mediumButtonHeight"
+                style="@style/blueButtonStyle"
+                app:layout_constraintTop_toBottomOf="@id/RegisterPassword"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                android:text="Register"
+                android:layout_marginTop="25dp"
+                />
+
+            <ImageView
+                android:id="@+id/GoogleLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:layout_constraintTop_toBottomOf="@id/buttonLogin"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                android:src="@drawable/google_login"
+                android:textAlignment="center"
+                android:gravity="center"
+                />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Google"
+                android:textStyle="bold"
+                android:layout_marginTop="20dp"
+                app:layout_constraintTop_toBottomOf="@id/buttonLogin"
+                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
+                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
+                android:textAlignment="center"
+                android:gravity="center"
+                />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
