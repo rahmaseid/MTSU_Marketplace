@@ -3,4 +3,12 @@
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
+    <string name="register">Register</string>
+    <string name="login">Login</string>
+    <string name="built_by_mtsu_students">Built by MTSU Students</string>
+    <string name="csci_3033">CSCI 3033</string>
+    <string name="made_by_zaid_sitara_rahma">Made by Zaid, Sitara, Rahma</string>
+    <string name="mtsu_marketplace">MTSU Marketplace</string>
+    <string name="start">Start</string>
+    <string name="made_for_students_by_students">Made for students, By students</string>
 </resources>
