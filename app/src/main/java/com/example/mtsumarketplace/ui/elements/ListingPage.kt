@@ -8,22 +8,28 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import androidx.compose.ui.unit.dp
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.from
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.Dispatchers
+
 import kotlinx.coroutines.withContext
 import android.util.Log
 import kotlinx.serialization.Serializable
 @Serializable
 data class Listing(
     val id: Int,
-    val Name: String,
-    val Description: String,
-    val Price: Double,
-    val Image: String? = null
+    val name: String,
+    val description: String,
+    val price: Double,
+    val image: String? = null
 )
+
 
 val supabase = createSupabaseClient(
     supabaseUrl = "https://hjtgpmbpjqysqlqoemir.supabase.co",
@@ -32,24 +38,33 @@ val supabase = createSupabaseClient(
     install(Postgrest)
 }
 
+suspend fun fetchListings(): List<Listing> {
+    return try {
+        supabase.from("listings").select().decodeList<Listing>()
+    } catch (e: Exception) {
+        Log.e("SupabaseFetch", "Error fetching listings", e)
+        emptyList()
+    }
+}
+
 @Composable
 fun ListingPage(modifier: Modifier = Modifier) {
     val listingsState = produceState<List<Listing>?>(initialValue = null) {
-        value = try {
-            withContext(Dispatchers.IO) {
-                val result = supabase.from("listings").select().decodeList<Listing>()
-                Log.d("SupabaseFetch", "Fetched listings: $result")
-                result
-            }
-        } catch (e: Exception) {
-            Log.e("SupabaseFetch", "Error fetching listings", e)
-            emptyList()
-        }
-
+        value = fetchListings()
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        listingsState.value?.let { listings ->
+        val listings = listingsState.value
+
+        if (listings == null) {
+            // Loading
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
@@ -59,16 +74,10 @@ fun ListingPage(modifier: Modifier = Modifier) {
                     ListingCard(listing)
                 }
             }
-        } ?: run {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
         }
     }
 }
+
 
 @Composable
 fun ListingCard(listing: Listing) {
@@ -79,11 +88,39 @@ fun ListingCard(listing: Listing) {
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = listing.Name, style = MaterialTheme.typography.titleMedium)
+
+            // Show image if available
+            listing.image?.let { imageUrl ->
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(imageUrl)
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = listing.name ?: "Listing image",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
+                    contentScale = ContentScale.Crop
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            Text(
+                text = listing.name ?: "Unnamed Item",
+                style = MaterialTheme.typography.titleMedium
+            )
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = listing.Description, style = MaterialTheme.typography.bodyMedium)
+
+            Text(
+                text = listing.description ?: "No description",
+                style = MaterialTheme.typography.bodyMedium
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = "$${listing.Price}", style = MaterialTheme.typography.bodyLarge)
+
+            Text(
+                text = listing.price?.let { "$$it" } ?: "No price",
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
     }
 }
