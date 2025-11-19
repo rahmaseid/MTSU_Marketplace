@@ -60,6 +60,8 @@ dependencies {
 
     implementation(libs.androidx.activity)
     implementation(libs.androidx.fragment)
+    implementation(libs.material3)
+    implementation(libs.androidx.ui)
     val nav_version = "2.9.4"
     implementation("androidx.navigation:navigation-compose:$nav_version")
 
@@ -101,8 +103,10 @@ dependencies {
 
 
 
-    implementation(platform("io.github.jan-tennert.supabase:bom:3.2.4"))
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.2.6"))
     implementation("io.github.jan-tennert.supabase:postgrest-kt")
-    implementation("io.ktor:ktor-client-android:3.3.0")
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.github.jan-tennert.supabase:realtime-kt")
+    implementation("io.ktor:ktor-client-android:3.3.2")
 
 }
