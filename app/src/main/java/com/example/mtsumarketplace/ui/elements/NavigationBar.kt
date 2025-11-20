@@ -55,7 +55,8 @@ enum class Destination(
     val contentDescription: String
 ) {
     PROFILE("Profile", "Profile", Icons.Default.Boy, "Profile"),
-    LISTING("Listings", "Listings", Icons.Default.ShoppingBag, "Listings")
+    LISTING("Listings", "Listings", Icons.Default.ShoppingBag, "Listings"),
+    FAVORITES("Favorites", "Favorites", Icons.Default.ShoppingBag, "Favorites")
 
 }
 
@@ -63,7 +64,8 @@ enum class Destination(
 fun AppNavHost(
     navController: NavHostController,
     startDestination: Destination,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSignOut: () -> Unit
 ) {
     NavHost(
         navController,
@@ -72,18 +74,36 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.LISTING -> ListingPage()
-                    Destination.PROFILE -> ProfilePage()
+                    Destination.LISTING -> ListingPage(
+                        modifier = modifier,
+                        onAddListingClick = {
+                            navController.navigate("AddListing")
+                        }
+                    )
+                    Destination.PROFILE -> ProfilePage(
+                        modifier = modifier,
+                        onSignOut = onSignOut
+                    )
+
+                    Destination.FAVORITES -> TODO()
                 }
             }
+        }
+
+        // AddListingPage route
+        composable("AddListing") {
+            AddListingPage(
+                modifier = modifier,
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
 
-@Preview()
-// [START android_compose_components_navigationbarexample]
+
+
 @Composable
-fun NavigationBar(modifier: Modifier = Modifier) {
+fun NavigationBar(modifier: Modifier = Modifier, onSignOut: () -> Unit) {
     val navController = rememberNavController()
     val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -100,10 +120,7 @@ fun NavigationBar(modifier: Modifier = Modifier) {
                             selectedDestination = index
                         },
                         icon = {
-                            Icon(
-                                destination.icon,
-                                contentDescription = destination.contentDescription
-                            )
+                            Icon(destination.icon, contentDescription = destination.contentDescription)
                         },
                         label = { Text(destination.label) }
                     )
@@ -111,15 +128,21 @@ fun NavigationBar(modifier: Modifier = Modifier) {
             }
         }
     ) { contentPadding ->
-        AppNavHost(navController, startDestination, modifier = Modifier.padding(contentPadding))
+        AppNavHost(
+            navController,
+            startDestination,
+            modifier = Modifier.padding(contentPadding),
+            onSignOut = onSignOut
+        )
     }
 }
+
 // [END android_compose_components_navigationbarexample]
 
-@Preview()
-// [START android_compose_components_navigationrailexample]
+
+
 @Composable
-fun NavigationRail(modifier: Modifier = Modifier) {
+fun NavigationRail(modifier: Modifier = Modifier, onSignOut: () -> Unit) {
     val navController = rememberNavController()
     val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -134,25 +157,25 @@ fun NavigationRail(modifier: Modifier = Modifier) {
                         selectedDestination = index
                     },
                     icon = {
-                        Icon(
-                            destination.icon,
-                            contentDescription = destination.contentDescription
-                        )
+                        Icon(destination.icon, contentDescription = destination.contentDescription)
                     },
                     label = { Text(destination.label) }
                 )
             }
         }
-        AppNavHost(navController, startDestination)
+        AppNavHost(
+            navController,
+            startDestination,
+            modifier = Modifier.padding(contentPadding),
+            onSignOut = onSignOut
+        )
     }
 }
-// [END android_compose_components_navigationrailexample]
+
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Preview(showBackground = true)
-// [START android_compose_components_navigationtabexample]
 @Composable
-fun NavigationTab(modifier: Modifier = Modifier) {
+fun NavigationTab(modifier: Modifier = Modifier, onSignOut: () -> Unit) {
     val navController = rememberNavController()
     val startDestination = Destination.PROFILE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -176,7 +199,11 @@ fun NavigationTab(modifier: Modifier = Modifier) {
                 )
             }
         }
-        AppNavHost(navController, startDestination)
+        AppNavHost(
+            navController,
+            startDestination,
+            modifier = Modifier.padding(contentPadding),
+            onSignOut = onSignOut
+        )
     }
 }
-// [END android_compose_components_navigationtabexample]
