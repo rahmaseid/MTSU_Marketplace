@@ -4,15 +4,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
 import com.example.mtsumarketplace.R
 import com.example.mtsumarketplace.activities.HomeActivity
+import com.example.mtsumarketplace.network.SupabaseApi
+import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.launch
+import io.github.jan.supabase.auth.auth
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
@@ -33,8 +34,8 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val loginButton = view.findViewById<AppCompatButton>(R.id.buttonLogin)
 
         loginButton.setOnClickListener {
-            val email = emailInput.text.toString().trim()
-            val password = passwordInput.text.toString()
+            var email = emailInput.text.toString().trim()
+            var password = passwordInput.text.toString()
 
             // Basic validations
             if (email.isEmpty() || password.isEmpty()) {
@@ -43,31 +44,34 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             }
 
             if (!isMtsuEmail(email)) {
-                Toast.makeText(
-                    requireContext(),
-                    "Please enter your valid MTSU email.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(requireContext(), "Please enter your valid MTSU email.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // call Supabase login here when ready.
+
             lifecycleScope.launch {
                 try {
-                    Toast.makeText(requireContext(), "Logging in...", Toast.LENGTH_SHORT).show()
 
-                    val intent = Intent(requireContext(), HomeActivity::class.java)
-                    startActivity(intent)
+                    SupabaseApi.client.auth.signInWith(io.github.jan.supabase.auth.providers.builtin.Email) {
+                        this.email = emailInput.text.toString().trim()
+                        this.password = passwordInput.text.toString()
+                    }
+
+
+                    Toast.makeText(requireContext(), "Login successful!", Toast.LENGTH_SHORT).show()
+
+
+                    startActivity(Intent(requireContext(), HomeActivity::class.java))
                     requireActivity().finish()
 
                 } catch (e: Exception) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Login failed: ${e.localizedMessage}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    // Login failed
+                    Toast.makeText(requireContext(), "Login failed: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
                 }
             }
+
+
+
         }
     }
 }

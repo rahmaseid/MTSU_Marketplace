@@ -68,7 +68,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
             lifecycleScope.launch {
                 try {
-                    // 1️⃣ CREATE USER IN SUPABASE AUTH
+
                     val auth = SupabaseApi.client
                     val result = SupabaseApi.client.auth.signUpWith(Email) {
                         this.email = emailInput.text.toString().trim()
@@ -79,7 +79,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
                     Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
 
-                    // 3️⃣ GO TO HOME
+
                     startActivity(Intent(requireContext(), HomeActivity::class.java))
 
                 } catch (e: Exception) {
