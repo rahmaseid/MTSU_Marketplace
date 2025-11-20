@@ -10,7 +10,15 @@ import com.example.mtsumarketplace.R
 import android.content.Intent
 import androidx.lifecycle.lifecycleScope
 import com.example.mtsumarketplace.activities.HomeActivity
+import com.example.mtsumarketplace.network.SupabaseApi
+import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.launch
+import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.postgrest.Postgrest
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
 
@@ -37,8 +45,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         registerButton.setOnClickListener {
             val firstName = firstNameInput.text.toString().trim()
             val lastName  = lastNameInput.text.toString().trim()
-            val email = emailInput.text.toString().trim()
-            val password = passwordInput.text.toString()
+            var email = emailInput.text.toString().trim()
+            var password = passwordInput.text.toString()
 
             // Basic validations
             if (firstName.isEmpty() || lastName.isEmpty() || password.isEmpty()) {
@@ -60,11 +68,20 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
             lifecycleScope.launch {
                 try {
-                    // TODO: call Supabase here (e.g. via SupabaseApi.insertStudentProfile(...))
-                    // For now, just show a success:
-                    Toast.makeText(requireContext(), "Registering...", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(requireContext(), HomeActivity::class.java)
-                    startActivity(intent)
+                    // 1️⃣ CREATE USER IN SUPABASE AUTH
+                    val auth = SupabaseApi.client
+                    val result = SupabaseApi.client.auth.signUpWith(Email) {
+                        this.email = emailInput.text.toString().trim()
+                        this.password = passwordInput.text.toString()
+                    }
+
+
+
+                    Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
+
+                    // 3️⃣ GO TO HOME
+                    startActivity(Intent(requireContext(), HomeActivity::class.java))
+
                 } catch (e: Exception) {
                     Toast.makeText(
                         requireContext(),

@@ -40,7 +40,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="parent"
+            android:text="MTSU Marketplace"
             android:textAlignment="center"
             android:gravity="center"
             />
@@ -71,7 +71,7 @@
                 android:textAlignment="center"
                 android:gravity="center"
                 android:text="Do you have an account? Log In"  />
-        
+
             <EditText
                 android:id="@+id/RegisterFirstName"
                 android:layout_width="0dp"
@@ -126,32 +126,6 @@
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
                 android:text="Register"
                 android:layout_marginTop="25dp"
-                />
-
-            <ImageView
-                android:id="@+id/GoogleLogin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:layout_constraintTop_toBottomOf="@id/buttonLogin"
-                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
-                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
-                android:src="@drawable/google_login"
-                android:textAlignment="center"
-                android:gravity="center"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Google"
-                android:textStyle="bold"
-                android:layout_marginTop="20dp"
-                app:layout_constraintTop_toBottomOf="@id/buttonLogin"
-                app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
-                app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
-                android:textAlignment="center"
-                android:gravity="center"
                 />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
