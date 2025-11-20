@@ -40,7 +40,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="MTSU Marketplace"
+            android:text="@string/mtsu_marketplace"
             android:textAlignment="center"
             android:gravity="center"
             />
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 style="@style/h4"
                 android:layout_marginTop="15dp"
-                android:text="Let's Register"
+                android:text="@string/let_s_register"
                 android:textAlignment="center"
                 android:gravity="center"
                 android:textSize="35sp"
@@ -70,7 +70,7 @@
                 app:layout_constraintEnd_toEndOf="@id/tRegister"
                 android:textAlignment="center"
                 android:gravity="center"
-                android:text="Do you have an account? Log In"  />
+                android:text="@string/do_you_have_an_account_log_in"  />
 
             <EditText
                 android:id="@+id/RegisterFirstName"
@@ -80,7 +80,7 @@
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
                 app:layout_constraintTop_toBottomOf="@id/HaveAccount"
                 style="@style/editText"
-                android:hint="First Name"
+                android:hint="@string/first_name"
                 android:layout_marginTop="50dp" />
 
             <EditText
@@ -91,7 +91,7 @@
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
                 app:layout_constraintTop_toBottomOf="@id/RegisterFirstName"
                 style="@style/editText"
-                android:hint="Last Name"
+                android:hint="@string/last_name"
                 android:layout_marginTop="15dp" />
 
             <EditText
@@ -102,7 +102,7 @@
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
                 app:layout_constraintTop_toBottomOf="@id/RegisterLastName"
                 style="@style/editText"
-                android:hint="Email"
+                android:hint="@string/email"
                 android:layout_marginTop="15dp" />
 
             <EditText
@@ -113,7 +113,8 @@
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
                 app:layout_constraintTop_toBottomOf="@id/RegisterEmail"
                 style="@style/editText"
-                android:hint="Password"
+                android:hint="@string/password"
+                android:inputType="textPassword"
                 android:layout_marginTop="15dp" />
 
             <androidx.appcompat.widget.AppCompatButton
@@ -124,7 +125,7 @@
                 app:layout_constraintTop_toBottomOf="@id/RegisterPassword"
                 app:layout_constraintStart_toStartOf="@id/guidelineLeftRegister"
                 app:layout_constraintEnd_toEndOf="@id/guidelineRightRegister"
-                android:text="Register"
+                android:text="@string/register"
                 android:layout_marginTop="25dp"
                 />
 
