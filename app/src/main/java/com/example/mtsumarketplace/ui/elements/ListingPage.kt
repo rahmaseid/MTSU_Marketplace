@@ -19,6 +19,7 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.from
 import kotlinx.serialization.Serializable
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -26,6 +27,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import coil.compose.rememberAsyncImagePainter
 import com.example.mtsumarketplace.network.SupabaseApi
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -47,6 +49,12 @@ data class NewListing(
     val description: String,
     val price: Double,
     val image: String? = null
+)
+
+@Serializable
+data class Favorite(
+    val listing_id: Int,
+    val user_id: String
 )
 
 // Supabase client
@@ -115,6 +123,9 @@ fun ListingPage(
 
 @Composable
 fun ListingCard(listing: Listing) {
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -144,16 +155,32 @@ fun ListingCard(listing: Listing) {
             Text(text = listing.description, style = MaterialTheme.typography.bodyMedium)
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = "$${listing.price}", style = MaterialTheme.typography.bodyLarge)
-
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Placeholder Favorites button
-            Button(onClick = { /* TODO: Implement favorites later */ }) {
+            // Favorites button
+            Button(onClick = {
+                coroutineScope.launch {
+                    try {
+                        val currentUser = SupabaseApi.client.auth.currentUserOrNull()
+                        if (currentUser != null) {
+                            val favorite = Favorite(listing.id, currentUser.id)
+                            SupabaseApi.client.from("favorites").insert(favorite)
+                            Toast.makeText(context, "Added to favorites!", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context, "You must be logged in to favorite", Toast.LENGTH_SHORT).show()
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        Toast.makeText(context, "Error adding favorite", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }) {
                 Text("Add to Favorites")
             }
         }
     }
 }
+
 
 
 @Composable

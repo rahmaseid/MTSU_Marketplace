@@ -85,7 +85,7 @@ fun AppNavHost(
                         onSignOut = onSignOut
                     )
 
-                    Destination.FAVORITES -> TODO()
+                    Destination.FAVORITES -> FavoritesPage()
                 }
             }
         }
