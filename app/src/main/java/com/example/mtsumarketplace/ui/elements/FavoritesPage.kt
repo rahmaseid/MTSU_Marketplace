@@ -137,11 +137,14 @@ data class FavoriteRow(
 
 suspend fun fetchFavoriteListings(): List<Listing> {
     return try {
+        val user = SupabaseApi.client.auth.currentUserOrNull()
+            ?: return emptyList()
 
         val favorites = SupabaseApi.client
             .from("favorites")
-            .select(columns = Columns.list("listing_id"))
+            .select(columns = Columns.list("listing_id", "user_id")) // <-- include user_id
             .decodeList<FavoriteRow>()
+            .filter { it.user_id == user.id }
 
 
         val favoriteIds = favorites.map { it.listing_id }
