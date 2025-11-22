@@ -47,4 +47,4 @@ cd mtsu-marketplace
 ### 3. Run the App
 - Connect an Android device or open an emulator
 - Click the Run ▶ button in Android Studio
-- The app will launch with working authentication & navigation
+- The app should launch with working authentication & navigation
