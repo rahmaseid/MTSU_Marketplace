@@ -1,5 +1,5 @@
 # 📱 MTSU Marketplace  
-*A student-built marketplace app developed for CSCI 3033 (Java Programming) at Middle Tennessee State University.*
+*A student marketplace app developed for CSCI 3033 (Java Programming).*
 
 ---
 
