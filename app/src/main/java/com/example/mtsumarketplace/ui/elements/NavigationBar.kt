@@ -90,7 +90,6 @@ fun AppNavHost(
             }
         }
 
-        // AddListingPage route
         composable("AddListing") {
             AddListingPage(
                 modifier = modifier,
@@ -137,7 +136,6 @@ fun NavigationBar(modifier: Modifier = Modifier, onSignOut: () -> Unit) {
     }
 }
 
-// [END android_compose_components_navigationbarexample]
 
 
 

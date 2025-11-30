@@ -89,7 +89,7 @@ fun FavoriteListingCard(listing: Listing) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
 
-            // Show image if the listing has one
+            // Show image
             listing.image?.let { imageUrl ->
                 AsyncImage(
                     model = ImageRequest.Builder(LocalContext.current)
@@ -151,15 +151,12 @@ suspend fun fetchFavoriteListings(): List<Listing> {
 
         if (favoriteIds.isEmpty()) return emptyList()
 
-        // Build IN list: (1,2,3)
         val inList = favoriteIds.joinToString(",", "(", ")")
 
-        // Final filter string
         val filterString = "id=in.$inList"
 
         Log.d("SupabaseFetch", "Filter string = $filterString")
-
-        // Fetch full listings
+        
         val listings = SupabaseApi.client
             .from("listings")
             .select()

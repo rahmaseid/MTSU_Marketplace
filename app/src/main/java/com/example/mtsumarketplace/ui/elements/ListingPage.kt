@@ -88,7 +88,7 @@ fun ListingPage(
         val listings = listingsState.value
 
         Column(modifier = Modifier.fillMaxSize()) {
-            // Add new listing button
+
             Button(
                 onClick = onAddListingClick,
                 modifier = Modifier
@@ -99,7 +99,7 @@ fun ListingPage(
             }
 
             if (listings == null) {
-                // Loading
+
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -134,7 +134,7 @@ fun ListingCard(listing: Listing) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
 
-            // Show image if available
+            // Show image
             listing.image?.let { imageUrl ->
                 AsyncImage(
                     model = ImageRequest.Builder(LocalContext.current)
@@ -288,7 +288,7 @@ fun AddListingPage(
                                 .insert(newListing)
 
                             loading = false
-                            onBack() // Navigate back after success
+                            onBack()
 
                         } catch (e: Exception) {
                             loading = false

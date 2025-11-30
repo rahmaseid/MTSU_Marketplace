@@ -11,9 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import com.example.mtsumarketplace.R
 import com.example.mtsumarketplace.activities.HomeActivity
 import com.example.mtsumarketplace.network.SupabaseApi
-import io.github.jan.supabase.auth.providers.builtin.Email
-import kotlinx.coroutines.launch
 import io.github.jan.supabase.auth.auth
+import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
